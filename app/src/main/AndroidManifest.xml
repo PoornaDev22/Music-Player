@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- For Android 13+ -->
+    <!-- Reading music: Android 13+ and older versions -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
 
-    <!-- For Android 12 and below -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
-    <!-- User permission for foreground service -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
-
-    <!-- For permission for post notifications -->
+    <!-- Background playback with a media notification -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- Required for Firestore and streaming audio from Cloudinary -->
+    <!-- Online songs: Firestore list and audio streaming -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".MusicApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -26,32 +25,39 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SimpleMusicPlayer"
-        tools:targetApi="31">
+        android:theme="@style/Theme.SimpleMusicPlayer">
 
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- PlayerActivity - Full screen music player -->
         <activity
-            android:name=".PlayerActivity"
-            android:exported="false" />
+            android:name=".ui.PlayerActivity"
+            android:exported="false"
+            android:label="@string/now_playing"
+            android:launchMode="singleTop"
+            android:parentActivityName=".MainActivity" />
 
-        <!-- PlaylistSongsActivity - Shows songs in a playlist -->
         <activity
-            android:name=".PlaylistSongsActivity"
-            android:exported="false" />
+            android:name=".ui.PlaylistActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
 
+        <!-- Exported so the system, Bluetooth and Android Auto can find the media session. -->
         <service
-            android:name=".MusicService"
-            android:foregroundServiceType="mediaPlayback"
-            android:exported="false"/>
+            android:name=".playback.PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
 
     </application>
 

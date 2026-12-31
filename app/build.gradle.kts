@@ -1,20 +1,27 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    id("kotlin-parcelize")
-    id("com.google.gms.google-services")
+    alias(libs.plugins.google.services) apply false
+}
+
+// google-services.json holds the Firebase project config and is not committed.
+// Without it the app still builds and runs; the Online tab then only has Audius.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+} else {
+    logger.lifecycle("app/google-services.json not found: the Online tab will only have Audius in this build.")
 }
 
 android {
     namespace = "com.example.simplemusicplayer"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.simplemusicplayer"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,6 +35,9 @@ android {
             )
         }
     }
+    buildFeatures {
+        viewBinding = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -38,20 +48,29 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.palette)
+    implementation(libs.material)
 
-    implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("com.google.android.material:material:1.11.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
-    implementation("androidx.media:media:1.7.0")
-    implementation ("com.google.code.gson:gson:2.10.1")
-    // Firebase BOM - manages all Firebase library versions automatically
-    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+    // Playback, media session, notification and lock screen controls
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.session)
 
-    // Firestore - stores song metadata (title, artist, url, etc.)
-    implementation("com.google.firebase:firebase-firestore")
+    implementation(libs.coil)
+    implementation(libs.gson)
 
-    // Storage - stores the actual .mp3 files
-    implementation("com.google.firebase:firebase-storage")
+    // Firestore stores the online song list (title, artist, url)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

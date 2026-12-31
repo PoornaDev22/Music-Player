@@ -1,33 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
-    android:layout_marginHorizontal="10dp"
-    android:layout_marginVertical="2dp"
-    android:background="@drawable/song_item_bg"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
     android:gravity="center_vertical"
+    android:minHeight="68dp"
     android:orientation="horizontal"
-    android:clickable="true"
-    android:focusable="true"
-    android:foreground="?attr/selectableItemBackground">
+    android:paddingStart="16dp"
+    android:paddingEnd="4dp">
 
-    <TextView
-        android:id="@+id/songTitle"
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/artwork"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:shapeAppearance="@style/ShapeAppearance.App.Artwork.Small"
+            tools:src="@drawable/artwork_placeholder" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/playingMark"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/ic_equalizer"
+            android:visibility="gone"
+            app:shapeAppearance="@style/ShapeAppearance.App.Artwork.Small"
+            app:tint="@android:color/white" />
+    </FrameLayout>
+
+    <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="8dp"
         android:layout_weight="1"
-        android:paddingHorizontal="14dp"
-        android:textSize="14sp"
-        android:textColor="#000000"
-        android:maxLines="1"
-        android:ellipsize="end" />
+        android:orientation="vertical"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="Song title" />
+
+        <TextView
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Artist · Album" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        tools:text="3:42" />
 
     <ImageButton
-        android:id="@+id/btnMenu"
+        android:id="@+id/menuButton"
+        style="@style/Widget.App.IconButton"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:src="@android:drawable/ic_menu_more"
-        android:background="@android:color/transparent"
-        android:contentDescription="Menu"/>
-
+        android:src="@drawable/ic_more_vert"
+        tools:ignore="ContentDescription" />
 </LinearLayout>

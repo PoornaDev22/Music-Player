@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Landscape has little height, so the list gets the space the title would take. -->
+    <bool name="show_screen_title">true</bool>
+    <dimen name="search_top_margin">0dp</dimen>
+    <dimen name="playlist_artwork">112dp</dimen>
+</resources>

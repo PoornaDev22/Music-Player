@@ -1,172 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:orientation="vertical"
+    tools:context=".MainActivity">
 
-    <!-- Header Bar -->
-    <LinearLayout
-        android:id="@+id/headerBar"
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:layout_alignParentTop="true"
-        android:background="#000000"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Music Player"
-            android:textColor="#FFFFFF"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Tab Buttons -->
-    <LinearLayout
-        android:id="@+id/tabBar"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_below="@id/headerBar"
-        android:orientation="horizontal"
-        android:background="#EEEEEE">
-
-        <Button
-            android:id="@+id/btnAllAudio"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="All Audio"
-            android:textAllCaps="false"
-            android:background="@android:color/transparent"
-            android:textColor="#000000"/>
-
-        <Button
-            android:id="@+id/btnPlaylists"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="Playlists"
-            android:textAllCaps="false"
-            android:background="@android:color/transparent"
-            android:textColor="#000000"/>
-
-        <Button
-            android:id="@+id/btnOnline"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:text="Online"
-            android:textAllCaps="false"
-            android:background="@android:color/transparent"
-            android:textColor="#000000"/>
-
-    </LinearLayout>
-
-    <!-- Shuffle bar — shown on All Audio tab only.
-         Online tab has its own shuffle button inside the fragment.
-         GONE on Playlists so it takes no space. -->
-    <LinearLayout
-        android:id="@+id/shuffleBar"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_below="@id/tabBar"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:background="#F5F5F5"
-        android:visibility="gone">
-
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/ic_shuffle"
-            android:layout_marginEnd="8dp"/>
-
-        <Button
-            android:id="@+id/btnShuffleAll"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Shuffle All"
-            android:textAllCaps="false"
-            android:background="@android:color/transparent"
-            android:textColor="#000000"
-            android:textStyle="bold"
-            android:padding="0dp"/>
-
-    </LinearLayout>
-
-    <!-- Local songs / playlists list -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/shuffleBar"
-        android:layout_above="@id/miniPlayer"
-        android:padding="4dp"/>
-
-    <!-- Online songs fragment container -->
-    <FrameLayout
-        android:id="@+id/fragmentContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/shuffleBar"
-        android:layout_above="@id/miniPlayer"
-        android:visibility="gone"/>
-
-    <!-- Mini Player Bar -->
-    <LinearLayout
+    <com.example.simplemusicplayer.ui.MiniPlayerView
         android:id="@+id/miniPlayer"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="8dp"
-        android:background="#EEEEEE"
-        android:visibility="gone">
+        android:layout_height="wrap_content" />
 
-        <TextView
-            android:id="@+id/miniSongTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Song Name"
-            android:textSize="14sp"
-            android:textColor="#000000"
-            android:ellipsize="end"
-            android:maxLines="1"/>
-
-        <ImageButton
-            android:id="@+id/btnPrev"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@android:drawable/ic_media_previous"
-            android:background="@android:color/transparent"/>
-
-        <ImageButton
-            android:id="@+id/btnPlayPause"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@android:drawable/ic_media_play"
-            android:background="@android:color/transparent"/>
-
-        <ImageButton
-            android:id="@+id/btnNext"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@android:drawable/ic_media_next"
-            android:background="@android:color/transparent"/>
-
-        <ImageButton
-            android:id="@+id/btnClose"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@android:drawable/ic_menu_close_clear_cancel"
-            android:background="@android:color/transparent"
-            android:contentDescription="Close player"/>
-    </LinearLayout>
-
-</RelativeLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav"
+        tools:viewBindingType="com.google.android.material.navigation.NavigationBarView" />
+</LinearLayout>
